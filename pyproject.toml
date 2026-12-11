@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "peptide-builder"
+version = "0.1.0"
+description = "Peptide sequence to Martini 3 ITP/GRO generator (martinize2 wrapper)"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "vermouth>=0.10",
+  "PeptideBuilder>=1.1",
+  "biopython>=1.79",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+peptide-builder = "peptide_builder.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["peptide_builder*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "integration: requires a working GROMACS gmx executable and Martini 3 force-field files",
+]
